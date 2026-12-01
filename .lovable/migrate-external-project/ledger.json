@@ -7,7 +7,7 @@
       "source": "TanStack Start app in the uploaded archive",
       "outcome": "migrate",
       "status": "implemented",
-      "next_action": "Gym pages, member flows, private profile linking, and mobile layouts are implemented; imported-user and email delivery verification await the required export and interaction."
+      "next_action": "Gym pages, member flows, private profile linking, and mobile layouts are implemented; a signed-in profile save/read passed, while imported-user and email delivery verification await the required export and interaction."
     },
     {
       "capability": "database schema",
@@ -35,7 +35,7 @@
       "source": "Owner-scoped profile RLS and authenticated member routes",
       "outcome": "recreate",
       "status": "implemented",
-      "next_action": "Owner-only profile access, protected member routes, and verified-session identity checks are implemented; imported-user isolation awaits real imported records."
+      "next_action": "Owner-only profile access, protected member routes, and verified-session identity checks are implemented; owner rules are tested and signed-in profile reads/writes pass, while imported-user isolation awaits real imported records."
     },
     {
       "capability": "uploaded file bytes and app media",
@@ -97,8 +97,8 @@
       "capability": "end-to-end verification",
       "source": "Target preview and missing user export",
       "outcome": "pending",
-      "status": "pending",
-      "next_action": "Public pages, mobile layout, auth screens, typecheck, and focused tests pass; verify a real imported member's first sign-in and profile access after the export arrives."
+      "status": "partial",
+      "next_action": "Public pages, mobile layout, auth screens, and a signed-in profile save/read pass; verify imported-member password setup, identity mapping, and profile access after the export arrives."
     }
   ]
 }
