@@ -1,23 +1,74 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { Navbar } from "@/components/site/Navbar";
+import { Footer } from "@/components/site/Footer";
+import { Hero } from "@/components/site/Hero";
+import { Programs } from "@/components/site/Programs";
+import { Band } from "@/components/site/Band";
+import { PricingSection } from "@/components/site/Pricing";
+import { Hours } from "@/components/site/Hours";
+import { Bmi } from "@/components/site/Bmi";
+import { Faq } from "@/components/site/Faq";
+import { VisitUs } from "@/components/site/VisitUs";
+import { PageBackground } from "@/components/site/PageBackground";
+import { WhatsAppFab } from "@/components/site/WhatsAppFab";
+import { useAuth } from "@/hooks/use-auth";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Platinum Gym Unisex – Gym in Proddatur" },
+      {
+        name: "description",
+        content: "Unisex gym in Proddatur. Train hard. Get stronger. Call +91 7337098822.",
+      },
+      { property: "og:title", content: "Platinum Gym Unisex – Gym in Proddatur" },
+      { property: "og:description", content: "Unisex gym in Proddatur. Train hard. Get stronger." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const navigate = useNavigate();
+  const { session, profile } = useAuth();
+
+  const join = (): void => {
+    if (session !== null) {
+      void navigate({ to: "/onboarding" });
+      return;
+    }
+    void navigate({ to: "/signup" });
+  };
+  const pickPlan = (plan: string): void => {
+    if (session !== null) {
+      void navigate({ to: "/onboarding" });
+      return;
+    }
+    void navigate({ to: "/signup", search: { plan } });
+  };
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <PageBackground />
+      <Navbar />
+      <main id="main-content">
+        <Hero
+          session={session !== null}
+          firstName={profile?.full_name?.split(" ")[0]}
+          onJoin={join}
+        />
+        <Programs />
+        <Band signedIn={session !== null} onJoin={join} />
+        <PricingSection id="plans" onSelect={pickPlan} />
+        <Hours />
+        <Bmi />
+        <Faq />
+        <VisitUs id="contact" />
+      </main>
+      <Footer />
+      <WhatsAppFab />
+    </>
   );
 }

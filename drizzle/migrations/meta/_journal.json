@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796118095256,
+      "tag": "0000_create_member_profiles",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796118812088,
+      "tag": "0001_restrict_member_profile_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796119721602,
+      "tag": "0002_stage_legacy_member_profiles",
+      "breakpoints": true
+    }
+  ]
+}

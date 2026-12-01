@@ -31,6 +31,8 @@ use the editor.
 
 ## Linting
 
+- Keep member profiles owner-only and legacy imports backend-only; link an original identity only after Lovable Cloud confirms the signed-in email is verified, preventing unverified or cross-member claims.
+
 The `lint` script runs ESLint, then Oxlint with the strict rule set in
 `tools/oxlint/strict.ts`, which `oxlint.config.ts` loads. Run it after
 changing code and fix each finding in the code: do not disable a rule, add an

@@ -1,0 +1,104 @@
+{
+  "source": "code archive",
+  "artifact": "delightful-website-workshop-54-main.zip",
+  "capabilities": [
+    {
+      "capability": "application code and routes",
+      "source": "TanStack Start app in the uploaded archive",
+      "outcome": "migrate",
+      "status": "implemented",
+      "next_action": "Gym pages, member flows, private profile linking, and mobile layouts are implemented; imported-user and email delivery verification await the required export and interaction."
+    },
+    {
+      "capability": "database schema",
+      "source": "Source profile migrations; public.profiles",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "Profiles and private legacy import staging are applied in Lovable Cloud; profile access and import-table grants are covered by tests."
+    },
+    {
+      "capability": "application records",
+      "source": "No records export attached",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Request CSV or JSON exports of profile records after the preview; no existing member records are included yet."
+    },
+    {
+      "capability": "auth identities and profiles",
+      "source": "Source auth and public.profiles; no user export attached",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Request user emails, original IDs, and profiles; verified-email linking and password recovery are implemented but cannot be tested until imported accounts exist."
+    },
+    {
+      "capability": "authorization and access boundaries",
+      "source": "Owner-scoped profile RLS and authenticated member routes",
+      "outcome": "recreate",
+      "status": "implemented",
+      "next_action": "Owner-only profile access, protected member routes, and verified-session identity checks are implemented; imported-user isolation awaits real imported records."
+    },
+    {
+      "capability": "uploaded file bytes and app media",
+      "source": "Gym photographs, logo, and favicon in the archive",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "Gym photographs, logo, and favicon are in Lovable Assets and render in the preview."
+    },
+    {
+      "capability": "external providers and links",
+      "source": "Google Maps embed/directions, WhatsApp, phone SMS verification, and Instagram link",
+      "outcome": "Preserve Maps and WhatsApp; omit the unverified Instagram redirect",
+      "status": "pending",
+      "next_action": "Maps and WhatsApp are preserved. Live SMS delivery is unverified; provide the gym's public Instagram address if that link should be restored."
+    },
+    {
+      "capability": "public endpoints",
+      "source": "No app API routes detected",
+      "outcome": "none detected",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "authentication callbacks and redirects",
+      "source": "Source email confirmation and password recovery redirects",
+      "outcome": "replace with Lovable authentication",
+      "status": "implemented",
+      "next_action": "Lovable Cloud email confirmation and password recovery are enabled in the app; actual email delivery and imported-account recovery await live verification."
+    },
+    {
+      "capability": "webhooks",
+      "source": "No webhooks detected",
+      "outcome": "none detected",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "schedules and cron jobs",
+      "source": "No schedules detected",
+      "outcome": "none detected",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "secrets",
+      "source": "Archive environment-variable names only; .env excluded from inspection",
+      "outcome": "source auth/database credentials are replaced; source-platform migration setting is not carried over",
+      "status": "not_required",
+      "next_action": "Do not request or copy source secret values."
+    },
+    {
+      "capability": "production cutover",
+      "source": "Source app lists delightful-website-workshop-54.lovable.app",
+      "outcome": "Not requested",
+      "status": "pending",
+      "next_action": "Publish or move the domain only if the user requests the production cutover."
+    },
+    {
+      "capability": "end-to-end verification",
+      "source": "Target preview and missing user export",
+      "outcome": "pending",
+      "status": "pending",
+      "next_action": "Public pages, mobile layout, auth screens, typecheck, and focused tests pass; verify a real imported member's first sign-in and profile access after the export arrives."
+    }
+  ]
+}
