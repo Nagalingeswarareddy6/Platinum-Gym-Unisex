@@ -1,3 +1,5 @@
+Project deploy Link : https://fit-start-member-hub.lovable.app/
+
 # Platinum Gym Unisex
 
 A modern, responsive website for **Platinum Gym Unisex**, designed to help visitors explore gym programs, compare membership plans, calculate BMI, check opening hours, and get in touch with the gym. The application also includes account registration, sign-in, verification, and member onboarding flows powered by Supabase.
